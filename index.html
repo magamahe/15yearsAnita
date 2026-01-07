@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SOBRINA DATABASE - PROTOCOLO V15</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:wght@400;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+      :root {
+        --hero-red: #dc2626;
+        --hero-bg: #000000;
+        --hero-cyan: #06b6d4;
+      }
+
+      body {
+        background-color: var(--hero-bg);
+        color: white;
+        font-family: "Inter", sans-serif;
+      }
+
+      .glow-text {
+        text-shadow: 0 0 10px rgba(0, 0, 0, 1), 0 0 20px var(--hero-red),
+          0 0 40px white;
+      }
+
+      .hero-section {
+        background-image: linear-gradient(
+            rgba(0, 0, 0, 0.6),
+            rgba(0, 0, 0, 0.6)
+          ),
+          url("./images/banner.webp");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        height: 450px;
+      }
+
+      .polaroid-card {
+        background-color: white;
+        padding: 12px 12px 45px 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+        border-radius: 2px;
+      }
+
+      .polaroid-card:hover {
+        transform: scale(1.08) rotate(0deg) !important;
+        box-shadow: 0 0 25px var(--hero-red);
+        z-index: 10;
+      }
+
+      .polaroid-card img {
+        width: 100%;
+        aspect-ratio: 3 / 4; /* proporción polaroid */
+        height: auto;
+        object-fit: cover;
+        object-position: top;
+        filter: contrast(1.1) saturate(1.2);
+        display: block;
+      }
+
+      /* Ajuste fino solo para celular */
+      @media (max-width: 640px) {
+        .polaroid-card img {
+          aspect-ratio: 2 / 3;
+        }
+      }
+      @media (hover: none) {
+        .polaroid-card:hover {
+          transform: none;
+          box-shadow: none;
+        }
+      }
+
+      .polaroid-card figcaption {
+        font-family: "Bangers", cursive;
+        color: black;
+        text-align: center;
+        font-size: 1.8rem;
+        margin-top: 15px;
+      }
+
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      .animate-marquee {
+        display: inline-flex;
+        animation: marquee 20s linear infinite;
+      }
+
+      #heroModal::backdrop {
+        background: rgba(0, 0, 0, 0.95);
+        backdrop-filter: blur(10px);
+      }
+
+      .power-bar-bg {
+        background: #1e293b;
+        height: 12px;
+        border-radius: 6px;
+        overflow: hidden;
+        width: 100%;
+        display: block;
+      }
+      .power-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #dc2626, #facc15, #01d849);
+        width: 0%;
+        transition: width 1s ease-out;
+      }
+
+      .font-tech {
+        font-family: "Orbitron", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="selection:bg-red-600">
+    <section class="hero-section flex items-center justify-center relative">
+      <div class="text-center px-6">
+        <h1
+          class="text-6xl md:text-9xl glow-text uppercase tracking-tighter italic"
+          style="font-family: 'Bangers'"
+        >
+          Ana Sofia V15
+        </h1>
+        <p
+          class="mt-4 text-white/90 text-2xl font-bold tracking-[0.3em] uppercase opacity-80 font-tech"
+        >
+          Protocolo: Identidad Secreta
+        </p>
+      </div>
+    </section>
+
+    <div
+      class="bg-red-600 py-3 border-y-2 border-white overflow-hidden rotate-1 mt-[-20px] z-20 relative shadow-xl"
+    >
+      <div
+        class="animate-marquee whitespace-nowrap font-bold uppercase tracking-widest text-sm"
+      >
+        <span class="mx-4"
+          >● ACCESO AUTORIZADO ● ARCHIVOS CLASIFICADOS ● TRANSFORMAR FOTO A
+          REALIDAD ● NIVEL 15 ACTIVADO ●</span
+        >
+        <span class="mx-4"
+          >● ACCESO AUTORIZADO ● ARCHIVOS CLASIFICADOS ● TRANSFORMAR FOTO A
+          REALIDAD ● NIVEL 15 ACTIVADO ●</span
+        >
+      </div>
+    </div>
+
+    <section class="relative max-w-4xl mx-auto my-10 px-4">
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-red-600 via-yellow-500 to-red-600 rounded-2xl blur opacity-75 animate-pulse"
+      ></div>
+      <div
+        class="relative bg-black border-4 border-white rounded-xl p-6 md:p-8 transform md:-rotate-1 shadow-2xl"
+      >
+        <div
+          class="absolute -top-5 -left-2 md:-left-5 bg-red-600 text-white font-bold py-1 px-3 md:py-2 md:px-4 rounded-lg transform -rotate-12 border-2 border-white shadow-lg text-xs md:text-base"
+        >
+          TOP SECRET
+        </div>
+        <div class="text-center">
+          <p
+            id="heroQuote"
+            class="text-3xl md:text-6xl italic text-white leading-tight glow-text"
+            style="font-family: 'Bangers', cursive"
+          >
+            “¡EL MUNDO NECESITA HEROÍNAS COMO VOS!”
+          </p>
+          <p
+            class="mt-4 text-red-500 font-bold uppercase tracking-widest text-[10px] md:text-sm"
+          >
+            — Archivo Confidencial de Héroes —
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto py-10 px-6">
+      <h3
+        class="text-center mb-12 font-tech text-gray-500 tracking-[1em] uppercase text-xs"
+      >
+        Galería de Misiones
+      </h3>
+      <div
+        id="gallery-container"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-12"
+      ></div>
+    </main>
+    <section class="px-4 overflow-hidden">
+      <div
+        class="flex items-center justify-center gap-4 md:gap-8 my-12 opacity-30"
+      >
+        <div
+          class="h-[2px] w-full bg-gradient-to-r from-transparent via-red-600 to-transparent"
+        ></div>
+        <div class="flex gap-2 md:gap-4 shrink-0">
+          <span class="text-2xl md:text-3xl font-black text-red-600">A</span>
+          <span class="text-2xl md:text-3xl font-black text-white">S</span>
+          <span class="text-2xl md:text-3xl font-black text-red-600">G</span>
+        </div>
+        <div
+          class="h-[2px] w-full bg-gradient-to-r from-red-600 via-transparent to-transparent"
+        ></div>
+      </div>
+    </section>
+    <section class="max-w-7xl mx-auto py-16 px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+        <div
+          class="relative bg-[#1a1a1a] border-2 border-red-600 p-6 rounded-2xl shadow-[0_0_25px_rgba(220,38,38,0.15)] transform lg:-rotate-1"
+        >
+          <div
+            class="absolute -top-[2px] -right-[2px] bg-black w-16 h-8 rounded-bl-xl border-b-2 border-l-2 border-red-600 flex justify-end gap-1 px-2 pt-1"
+          >
+            <div class="w-1 h-3 bg-red-600/50"></div>
+            <div class="w-1 h-3 bg-red-600/50"></div>
+          </div>
+
+          <div class="flex items-center gap-4 mb-6">
+            <div
+              class="w-12 h-12 rounded-full border-2 border-red-600 flex items-center justify-center text-red-500 font-black text-xl shadow-[0_0_10px_#dc2626]"
+            >
+              G
+            </div>
+            <div>
+              <h4
+                class="text-red-500 font-tech text-xs tracking-widest uppercase"
+              >
+                De: Gabriela
+              </h4>
+              <span class="text-red-500/50 text-[10px] italic"
+                >(Comandante)</span
+              >
+            </div>
+          </div>
+
+          <p class="text-lg italic font-light leading-relaxed text-gray-200">
+            "Hoy cumplís 15 y no puedo evitar emocionarme al verte crecer. Ojalá
+            haya sabido guiarte siempre desde el amor y el cuidado. Deseo que la
+            vida te regale sueños y aprendizajes."
+          </p>
+
+          <div
+            class="mt-6 flex justify-between items-center border-t border-red-900/30 pt-4"
+          >
+            <span class="text-[8px] font-tech text-red-600/40 uppercase"
+              >Sector: Alpha-1</span
+            >
+            <span class="text-red-500 font-bold text-xs">— Tía Gabriela</span>
+          </div>
+        </div>
+
+        <div class="relative flex justify-center py-8 lg:py-0">
+          <div
+            class="absolute inset-0 bg-red-600/10 blur-[80px] rounded-full"
+          ></div>
+
+          <div class="relative">
+            <div
+              class="border-4 border-white p-2 bg-black shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-500"
+            >
+              <img
+                src="./images/cumple-p.webp"
+                alt="Heroína 15 Años"
+                class="w-full max-w-[320px] h-auto object-cover grayscale-[20%] hover:grayscale-0 transition-all"
+              />
+              <div
+                class="absolute -bottom-5 -right-5 bg-yellow-500 text-black font-black px-4 py-1 transform rotate-6 border-2 border-black text-xs uppercase shadow-lg"
+              >
+                ¡NIVEL 15 ACTIVADO!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="relative bg-[#1a1a1a] border-2 border-cyan-400 p-6 rounded-2xl shadow-[0_0_25px_rgba(6,182,212,0.15)] transform lg:rotate-1"
+        >
+          <div
+            class="absolute -top-[2px] -right-[2px] bg-black w-16 h-8 rounded-bl-xl border-b-2 border-l-2 border-cyan-400 flex justify-end gap-1 px-2 pt-1"
+          >
+            <div class="w-1 h-3 bg-cyan-400/50"></div>
+            <div class="w-1 h-3 bg-cyan-400/50"></div>
+          </div>
+
+          <div class="flex items-center gap-4 mb-6">
+            <div
+              class="w-12 h-12 rounded-full border-2 border-cyan-400 flex items-center justify-center text-cyan-400 font-black text-xl shadow-[0_0_10px_#06b6d4]"
+            >
+              M
+            </div>
+            <div>
+              <h4
+                class="text-cyan-400 font-tech text-xs tracking-widest uppercase"
+              >
+                De: Mario
+              </h4>
+              <span class="text-cyan-400/50 text-[10px] italic"
+                >(Soporte Técnico)</span
+              >
+            </div>
+          </div>
+
+          <p class="text-lg italic font-light leading-relaxed text-gray-200">
+            "¡Feliz cumple! Que este nuevo nivel venga lleno de misiones
+            cumplidas y mucha alegría. Te queremos mucho."
+          </p>
+
+          <div class="mt-6 pt-4 border-t border-cyan-500/20 text-center">
+            <h2 class="text-xl font-black text-cyan-400 italic uppercase">
+              ¡¡FELICES 15 ANITA!!
+            </h2>
+            <p class="text-[8px] font-tech text-cyan-400/30 uppercase mt-2">
+              Protocolo Identidad Secreta v15
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="flex flex-col items-center justify-center text-center px-6 relative overflow-hidden"
+    >
+      <div
+        class="absolute top-1/4 left-1/4 w-64 h-64 bg-pink-600/10 blur-[120px]"
+      ></div>
+      <div
+        class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-cyan-600/10 blur-[120px]"
+      ></div>
+
+      <div>
+        <p
+          class="font-tech text-cyan-400 tracking-[0.5em] uppercase text-sm mb-4"
+        >
+          Iniciando Protocolo Celebración
+        </p>
+        <h1
+          class="text-7xl md:text-9xl font-black mb-2 tracking-tighter uppercase italic"
+        >
+          ANITA <span class="text-pink-500">15</span>
+        </h1>
+        <p class="text-2xl text-white/80 italic">
+          Un viaje increíble comienza hoy...
+        </p>
+
+        <button
+          onclick="lanzarCelebracion()"
+          class="mt-12 group relative px-8 py-4 bg-transparent border border-pink-500 overflow-hidden rounded-sm transition-all"
+        >
+          <div
+            class="absolute inset-0 bg-pink-500 translate-y-[101%] group-hover:translate-y-0 transition-transform duration-300"
+          ></div>
+          <span
+            class="relative font-tech font-bold group-hover:text-white text-pink-500 tracking-widest"
+          >
+            ✨ ¡A FESTEJAR! ✨
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="py-20 text-center border-t border-red-900/20">
+      <div class="bg-red-600 inline-block px-4 py-1 skew-x-[-15deg] mb-4">
+        <span class="text-white font-bold text-xs font-tech"
+          >DATABASE V15.0</span
+        >
+      </div>
+      <p class="text-gray-600 text-[10px] tracking-[0.8em] uppercase">
+        2026 - ARCHIVOS AS - MARÍA GABRIELA
+      </p>
+    </footer>
+    <audio
+      id="musicaFestejo"
+      src="./videos/happy-birthday-357371.mp3"
+      preload="auto"
+    ></audio>
+    <dialog
+      id="heroModal"
+      class="rounded-2xl p-0 w-[95%] max-w-4xl bg-[#0a0f1a] text-white border-2 border-red-600 shadow-[0_0_50px_rgba(220,38,38,0.3)]"
+    >
+      <div class="relative p-6 md:p-10">
+        <button
+          id="closeModal"
+          class="absolute top-4 right-6 text-4xl text-white hover:text-red-500 z-50"
+        >
+          ×
+        </button>
+        <div class="grid grid-cols-1 md:grid-cols-[380px_1fr] gap-10">
+          <div class="relative group">
+            <div
+              class="absolute -top-4 -left-4 bg-red-600 text-white font-tech text-[10px] px-2 py-1 z-10 skew-x-[-10deg]"
+            >
+              IDENTIDAD REAL REVELADA
+            </div>
+            <div
+              class="bg-black rounded-xl border-2 border-red-900 overflow-hidden shadow-2xl"
+            >
+              <img id="modalImage" src="" class="w-full h-full object-cover" />
+              <video
+                id="modalVideo"
+                controls
+                style="display: none; width: 100%; border-radius: 10px"
+              >
+                Tu navegador no soporta videos.
+              </video>
+            </div>
+          </div>
+          <div class="flex flex-col gap-6">
+            <header class="border-b-4 border-red-600 pb-4">
+              <h2
+                id="modalName"
+                class="text-4xl font-bold text-red-500 uppercase leading-none"
+                style="font-family: 'Bangers'"
+              ></h2>
+              <p
+                id="modalAlias"
+                class="text-cyan-400 font-tech font-bold tracking-widest text-xs mt-2 uppercase"
+              ></p>
+            </header>
+            <div
+              class="bg-gray-800/30 p-6 rounded-xl border-l-4 border-red-600 italic text-lg text-gray-300 leading-relaxed"
+            >
+              <p id="modalDesc"></p>
+            </div>
+            <div class="space-y-6">
+              <h3
+                class="font-tech font-bold uppercase text-[10px] tracking-[0.3em] text-gray-500"
+              >
+                Análisis de Habilidades
+              </h3>
+              <div id="modalStats" class="grid gap-5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      const momentos = [
+        {
+          name: "MISS MASK",
+          alias: "Agente Artista",
+          imgComic: "./images/juego-p.webp",
+          imgReal: "./images/juego.webp",
+          desc: "Sujeto detectado en modo competitivo extremo. Experta en camuflaje ridículo: le gusta payasear y dominar el campo de juego con su carisma táctico.",
+          stats: {
+            Competitividad: 98,
+            Compañerismo: 95,
+            Liderazgo: 92,
+            "Factor Carisma": 100,
+          },
+        },
+        {
+          name: "CAPITANA ALBICELESTE",
+          alias: "La Diez, dueña de la tercera",
+          imgComic: "./images/argentina-p.webp",
+          imgReal: "./images/argentina.webp",
+          desc: "Sujeto detectado en estado de euforia absoluta. Dominio total del esférico y del sentimiento nacional. Presente en la línea de fuego cuando alcanzamos la gloria eterna. ¡CAMPEONA DEL MUNDO!",
+          stats: { Agilidad: 99, Precisión: 97, Corazón: 100, Potencia: 90 },
+        },
+        {
+          name: "GRANDMASTER X",
+          alias: "Reina del Gambito",
+          imgComic: "./images/ajedrez-p.webp",
+          imgReal: "./images/ajedrez.webp",
+          desc: "Análisis táctico en curso. Su mente procesa millones de escenarios por segundo mientras mantiene a raya al oponente (Sujeto: Mario). Un duelo de intelectos donde la paciencia es el arma definitiva. Jaque mate en 3... 2... 1...",
+          stats: {
+            Estrategia: 100,
+            Paciencia: 95,
+            Intelecto: 98,
+            Previsión: 96,
+          },
+        },
+        {
+          name: "POTATO COMMANDER",
+          alias: "Comandante Frita",
+          imgComic: "./images/circo-cba-p.webp",
+          imgReal: "./images/circo-cba.webp",
+          desc: "Misión post-espectáculo: Cirque du Soleil finalizado con éxito. Sujeto detectado equipada con una capa crujiente y suministros de carbohidratos de élite. En su mundo, las acrobacias son opcionales, pero las papas fritas... ¡esas no faltan jamás!.",
+          stats: { Sabor: 100, Resistencia: 85, Energía: 92, Estilo: 89 },
+        },
+        {
+          name: "FROST VALKYRIE",
+          alias: "Zero Grados",
+          imgComic: "./images/hielo-p.webp",
+          imgReal: "./images/hielo.webp",
+          desc: "Localización: Cavernas de Hielo, Patagonia. Sujeto detectado con control absoluto sobre las partículas de agua en estado sólido. En compañía de la Comandante Gaby, desafiaron temperaturas extremas para asegurar el perímetro glacial. El frío no es un obstáculo, es su elemento",
+          stats: { Frío: 98, Defensa: 96, Temple: 94, Claridad: 90 },
+        },
+        {
+          name: "MOUNTAIN VOYAGER",
+          alias: "Cúspide",
+          imgComic: "./images/montaña-p.webp",
+          imgReal: "./images/montaña.webp",
+          desc: "Misión: Reconocimiento Glaciar en el Perito Moreno. Especialista detectada operando en terrenos hostiles de alta complejidad. Junto a la Comandante Gaby, lideró el avance sobre la masa de hielo más imponente del sector sur. Su determinación es tan sólida como el hielo milenario.",
+          stats: { Altura: 97, Valentía: 99, Resistencia: 95, Orientación: 93 },
+        },
+        {
+          name: "BIO-HAZARD HERO",
+          alias: "Resiliente",
+          imgComic: "./images/pandemia-p.webp",
+          imgReal: "./images/pandemia.webp",
+          desc: "Surgida en tiempos de aislamiento. Operación: Valle Grande. En una audaz maniobra de infiltración acuática, el sujeto logró burlar el confinamiento junto a su escuadrón de élite (Mario, Cami y Gaby). Navegaron el cañón del Atuel en catamarán, demostrando que ninguna muralla —ni sanitaria ni de piedra— puede detener su espíritu explorador.",
+          stats: {
+            Adaptación: 100,
+            Higiene: 98,
+            Empatía: 96,
+            Supervivencia: 97,
+          },
+        },
+        {
+          name: "GLAM VIGILANTE",
+          alias: "Fashion Iron",
+          imgComic: "./images/planchita-p.webp",
+          imgReal: "./images/planchita.webp",
+          desc: "Protocolo de Camuflaje Capilar Activado. El pelo lacio perfecto es solo la fachada. En su primera misión de transformación capilar, el sujeto (con rulos naturales) fue entrenado por una 'experta' del cabello lacio. Un arte de seducción visual: ¡nunca subestimes el poder de un buen alisado!",
+          stats: {
+            "Dominio Capilar": 100,
+            "Impacto Estilístico": 98,
+            "Velocidad de Transformación": 91,
+            "Conocimiento del Agente Gaby": 100,
+          },
+        },
+        {
+          name: "PIRATA MULTIVERSAL",
+          alias: "Corsaria de Datos",
+          imgComic: "./images/pirata-p.webp",
+          imgReal: "./images/pirata.webp",
+          desc: "Navegante de los siete mares digitales. Sujeto detectado con el disfraz perfecto para liderar el abordaje de los mejores festejos. No busca tesoros enterrados, ella busca dominar la pista de baile y encontrar el mejor botín de dulces. ¡Bajo su mando, la diversión es ley!",
+          stats: {
+            "Espíritu de Aventura": 100,
+            "Estilo Bucanero": 98,
+            "Mando y Autoridad": 95,
+            "Factor Fiesta": 100,
+          },
+        },
+        {
+          name: "REINA DE LA CALESITA",
+          alias: "Corazón de Melodía",
+          imgComic: "./images/calesita-p.webp",
+          imgReal: "./images/calesita.webp",
+          desc: "Poseedora de la Sortija Eterna. Misión: El Sueño de la Victoria. Tras una operación de ahorro y perseverancia, el sujeto logró obtener su reliquia musical. Detectada en estado de reposo absoluto, protegiendo su tesoro incluso en sueños durante el despliegue familiar. El poder más grande es el que nace de los propios sueños.",
+          stats: {
+            Perseverancia: 100,
+            "Poder de Ahorro": 99,
+            "Dulces Sueños": 100,
+            "Magia Musical": 95,
+          },
+        },
+        {
+          name: "CAPITANA LINTERNA",
+          alias: "Luz de la Esperanza",
+          imgComic: "./images/ping-a-p.webp",
+          imgReal: "./images/ping-a.webp",
+          desc: "Misión: Iluminación Antártica. En los confines de Ushuaia, la Capitana Linterna despliega su voluntad para materializar construcciones de energía. Custodiada por sus leales aliados (dos pingüinos estratégicos), irradia luz y guía en la oscuridad del fin del mundo. Su superpoder: ¡transformar cualquier lugar en un faro de alegría!",
+          stats: { Voluntad: 100, Energía: 95, Liderazgo: 98, Claridad: 93 },
+        },
+        {
+          name: "HOT DOG COMMANDER",
+          alias: "La Reina del Super Super Pancho",
+          imgComic: "./images/pancho-p.webp",
+          imgReal: "./images/pancho.webp",
+          desc: "Protocolo de Emergencia: Neutraliza cualquier crisis de hambre. En una maniobra de apoyo junto a su unidad de élite (Hermana, Tía y Tío), el sujeto enfrentó al legendario 'Super Super Pancho'. A pesar de no ser su terreno favorito, su determinación fue implacable. ¡Victoria total sobre el apetito!",
+          stats: {
+            "Resistencia Gastronómica": 100,
+            "Lealtad al Equipo": 99,
+            "Valentía ante el Super Pancho": 100,
+            "Factor Hambre Cero": 95,
+          },
+        },
+        {
+          name: "COMPAÑERAS INFINITAS",
+          alias: "Dúo Dinámico",
+          imgComic: "./images/colectivo-p.webp",
+          imgReal: "./images/colectivo.webp",
+          desc: "Sincronización total en combate. Sujeto detectado en formación táctica junto a su aliada fundamental. Especialistas en reconocimiento de terreno (excursiones) y logística de transporte (viajes en colectivo). Donde una va, la otra cubre la retaguardia. ¡Un vínculo inquebrantable que desafía cualquier distancia!",
+          stats: {
+            Lealtad: 100,
+            Sincronía: 100,
+            "Kilómetros Recorridos": 99,
+            "Risas Compartidas": 100,
+          },
+        },
+        {
+          name: "CINE-FILE SPECTER",
+          alias: "Ojo de Cine",
+          imgComic: "./images/cine-p.webp",
+          imgReal: "./images/cine.webp",
+          desc: "Misión: Inmersión Cinematográfica. Experta en análisis táctico de historias, el sujeto se despliega en una sala 3D para evaluar narrativas animadas. Equipada con óptica especializada, su mente procesa cada detalle del universo proyectado. ¡Ningún giro de trama escapa a su perspicacia!",
+          stats: {
+            "Análisis de Trama": 98,
+            "Percepción 3D": 95,
+            "Inmersión en Mundos": 100,
+            "Juicio Implacable": 90,
+          },
+        },
+        {
+          name: "AQUA V15",
+          alias: "Sirena de Asalto",
+          imgComic: "./images/chile-p.webp",
+          imgReal: "./images/chile.webp",
+          desc: "Comandante de las profundidades. Sujeto detectado en su hábitat natural: el océano. Posee una habilidad de persuasión nivel experto gracias a su bella y compradora sonrisa. Capaz de calmar las mareas o conseguir cualquier objetivo con solo un gesto. ¡El mar se rinde ante su carisma!",
+          stats: {
+            "Afinidad Acuática": 100,
+            "Poder de Persuasión": 100,
+            "Carisma Oceánico": 99,
+            "Energía Solar": 96,
+          },
+        },
+        {
+          name: "PRISON BREAK V15",
+          alias: "La Fugitiva de los Sueños",
+          imgComic: "./images/carce-p.webp",
+          imgReal: "./images/carcel-a.webp",
+          desc: "Infiltrada en la prisión más austral. El sujeto ha demostrado que ninguna reja es capaz de vencer su voluntad de seguir adelante por sus sueños. Una experta en romper cadenas y superar cualquier límite impuesto. ¡Para ella, el horizonte siempre está abierto y no existen prisiones para su imaginación!",
+          stats: {
+            Determinación: 100,
+            "Evasión de Obstáculos": 99,
+            "Fuerza de Voluntad": 100,
+            "Espíritu Libre": 100,
+          },
+        },
+        {
+          name: "GLAM V15",
+          alias: "Style Hunter",
+          imgComic: "./images/buzonuevo-p.webp",
+          imgReal: "./images/buzonuevo.webp",
+          desc: "Su arma secreta es la elegancia. Equipada con su nuevo buzo táctico de última tendencia, el sujeto demuestra que se puede ser bella, coqueta y poderosa al mismo tiempo. Siempre cuidando su imagen mientras avanza por la vida con paso firme. ¡El estilo es su escudo y su sonrisa el remate final!",
+          stats: {
+            Elegancia: 100,
+            "Sentido del Estilo": 100,
+            "Carisma Visual": 98,
+            Confianza: 99,
+          },
+        },
+        {
+          name: "DORMILONAS TÁCTICAS",
+          alias: "Escuadrón Pijama",
+          imgComic: "./images/pijamada-p.webp", // Asegúrate de tener la versión comic aquí
+          imgReal: "./images/pijamada.webp",
+          desc: "Expertas en operaciones nocturnas de alto riesgo: películas, golosinas y cero sueño.",
+          stats: {
+            "Resistencia al Sueño": 95,
+            "Sigilo Nocturno": 88,
+            "Nivel de Ternura": 100,
+            "Poder de Amistad": 100,
+          },
+        },
+        {
+          name: "CAMPEONA DE LA VIDA",
+          alias: "La Triunfadora",
+          imgComic: "./images/fuerte-p.webp",
+          imgReal: "./images/fuerte.webp",
+          desc: "Poseedora del trofeo máximo.",
+          stats: { Éxito: 100, Poder: 99, Sabiduría: 97, Victoria: 100 },
+        },
+        {
+          name: "CAPITANA CARISMA",
+          alias: "Líder de Pawsitive Vibes",
+          imgComic: "./images/mario-ana-p.webp",
+          imgReal: "./images/mario-ana.webp",
+          desc: "Especialista en desplegar ondas de alegría y energía positiva junto a su escuadrón de élite.",
+          stats: {
+            Carisma: 100,
+            "Trabajo en Equipo": 98,
+            "Energía Positiva": 99,
+            "Lealtad Canina": 100,
+          },
+        },
+        {
+          name: "AGENTE COREOGRAFÍA",
+          alias: "Ritmo y Resistencia",
+          imgComic: "./images/chancho.webp", // Miniatura para la tarjeta
+          video: "./videos/video-chancho.mp4", // RUTA DEL VIDEO
+          desc: "REGISTRO CLASIFICADO: Misión Cuarentena. El sujeto demuestra sincronización total en una coreografía de alto riesgo, actuando como pilar fundamental para el ÉXITO de la Operación 'CAMILA-Pepa Pig'. A pesar de las repeticiones (registradas: 100+), su paciencia fue inquebrantable y su apoyo, excepcional. ¡La coordinación del Dúo es letal!",
+          stats: {
+            Paciencia: 100,
+            "Sincronización Táctica": 99,
+            "Resistencia al Error": 98,
+            "Vínculo de Hermana": 100,
+          },
+        },
+        {
+          name: "MAESTRA RESONANTE",
+          alias: "Melodías Primordiales",
+          imgComic: "./images/piano.webp", // Miniatura para la tarjeta (captura de pantalla del video)
+          video: "./videos/video-piano.mp4", // RUTA A TU VIDEO de piano
+          desc: "REGISTRO CLASIFICADO: Sinfónico. El sujeto desata su habilidad al piano, sus dedos invocan construcciones de pura energía musical. Capturada en la lente, esta era la muestra de luz, de luz. ¡Su música es el eco del futuro, un viaje a través de la armonía y la promesa de lo que está por venir!",
+          stats: {
+            "Destreza Musical": 100,
+            "Control Armónico": 98,
+            "Energía Creativa": 100,
+            "Primeros Pasos": 100,
+          },
+        },
+        {
+          name: "OPERACIÓN CALCETÍN",
+          alias: "Infiltración en la Confitería",
+          imgComic: "./images/media.webp", // Miniatura graciosa
+          video: "./videos/video-media.mp4", // Ruta de tu video
+          desc: "REGISTRO DE SEGURIDAD: Momento de vulnerabilidad táctica capturado. El sujeto y su unidad de apoyo (hermana) son detectados realizando un cambio de equipamiento (medias) en territorio civil (confitería). A pesar del riesgo de exposición social, el nivel de risas y complicidad neutraliza cualquier amenaza. ¡Incluso las leyendas necesitan pies cómodos para seguir salvando el mundo!",
+          stats: {
+            "Sigilo Social": 0,
+            "Nivel de Risa": 100,
+            Complicidad: 100,
+            "Confort Táctico": 95,
+          },
+        },
+      ];
+
+      const container = document.getElementById("gallery-container");
+      const modal = document.getElementById("heroModal");
+
+      function initGallery() {
+        momentos.forEach((m, index) => {
+          const rotation = index % 2 === 0 ? "rotate-2" : "rotate-[-2deg]";
+          const card = document.createElement("figure");
+          card.className = `polaroid-card ${rotation}`;
+          card.innerHTML = `<img src="${m.imgComic}" alt="${m.name}"><figcaption>${m.name}</figcaption>`;
+          card.onclick = () => openHeroModal(m);
+          container.appendChild(card);
+        });
+      }
+
+      function openHeroModal(m) {
+        const imgElement = document.getElementById("modalImage");
+        const videoElement = document.getElementById("modalVideo");
+        const descElement = document.getElementById("modalDesc");
+        const nameElement = document.getElementById("modalName");
+
+        // 1. LÓGICA HÍBRIDA: VIDEO O IMAGEN
+        if (m.video) {
+          imgElement.style.display = "none";
+          videoElement.style.display = "block";
+          videoElement.src = m.video;
+          videoElement.play();
+        } else {
+          if (videoElement) {
+            videoElement.pause();
+            videoElement.style.display = "none";
+          }
+          imgElement.style.display = "block";
+          imgElement.src = m.imgReal;
+        }
+
+        // 2. CARGA DE TEXTOS BÁSICOS
+        nameElement.innerText = m.name;
+        document.getElementById(
+          "modalAlias"
+        ).innerText = `ID SECRETO: ${m.alias}`;
+        descElement.innerText = `"${m.desc}"`;
+
+        // 3. APLICACIÓN DE ESTILOS ESPECIALES (EFECTOS VISUALES)
+        // Limpiamos clases previas
+        descElement.classList.remove(
+          "desc-hielo",
+          "desc-mundial",
+          "desc-calesita",
+          "desc-linterna",
+          "desc-duo",
+          "desc-glam",
+          "desc-prision",
+          "desc-agua"
+        );
+        descElement.style.color = "";
+        descElement.style.textShadow = "";
+
+        // Asignamos según el nombre del héroe
+        if (m.name === "FROST VALKYRIE")
+          descElement.classList.add("desc-hielo");
+        else if (m.name === "CAPITANA ALBICELESTE")
+          descElement.classList.add("desc-mundial");
+        else if (m.name === "REINA DE LA CALESITA")
+          descElement.classList.add("desc-calesita");
+        else if (m.name === "CAPITANA LINTERNA")
+          descElement.classList.add("desc-linterna");
+        else if (m.name === "DYNAMIC DUO")
+          descElement.classList.add("desc-duo");
+        else if (m.name === "GLAM V15") descElement.classList.add("desc-glam");
+        else if (m.name === "PRISON BREAK V15")
+          descElement.classList.add("desc-prision");
+        else if (m.name === "AQUA V15") descElement.classList.add("desc-agua");
+        else if (m.name === "PIRATA MULTIVERSAL") {
+          descElement.style.color = "#fbbf24";
+          descElement.style.textShadow = "0 0 10px rgba(251, 191, 36, 0.5)";
+        }
+
+        // 4. GENERACIÓN DE STATS (BARRAS DE PODER)
+        const statsContainer = document.getElementById("modalStats");
+        statsContainer.innerHTML = "";
+
+        for (const [stat, value] of Object.entries(m.stats)) {
+          const safeId = `bar-${stat.replace(/\s+/g, "")}`;
+          statsContainer.innerHTML += `
+      <div class="w-full">
+        <div class="flex justify-between text-[10px] uppercase font-tech mb-1 tracking-widest text-gray-400">
+          <span>${stat}</span><span>${value}%</span>
+        </div>
+        <div class="power-bar-bg">
+          <div class="power-bar-fill" id="${safeId}" style="width: 0%"></div>
+        </div>
+      </div>`;
+
+          setTimeout(() => {
+            const bar = document.getElementById(safeId);
+            if (bar) bar.style.width = value + "%";
+          }, 150);
+        }
+
+        modal.showModal();
+      }
+
+      // EVENTOS DE CIERRE
+      document.getElementById("closeModal").onclick = () => {
+        const videoElement = document.getElementById("modalVideo");
+        if (videoElement) videoElement.pause(); // Pausa el video al cerrar
+        modal.close();
+      };
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          const videoElement = document.getElementById("modalVideo");
+          if (videoElement) videoElement.pause();
+          modal.close();
+        }
+      });
+      // FUNCIÓN DE CONFETI
+      function lanzarCelebracion() {
+        // 1. Reproducir música
+        const audio = document.getElementById("musicaFestejo");
+        if (audio) {
+          audio.currentTime = 0; // Reinicia la canción si ya estaba sonando
+          audio.play().catch((error) => {
+            console.log(
+              "El navegador bloqueó el inicio automático del audio. Se requiere interacción del usuario."
+            );
+          });
+        }
+
+        // 2. Efecto de Confeti (Tu código original)
+        const duration = 5 * 1000;
+        const animationEnd = Date.now() + duration;
+        const defaults = {
+          startVelocity: 30,
+          spread: 360,
+          ticks: 60,
+          zIndex: 0,
+        };
+
+        function randomInRange(min, max) {
+          return Math.random() * (max - min) + min;
+        }
+
+        const interval = setInterval(function () {
+          const timeLeft = animationEnd - Date.now();
+          if (timeLeft <= 0) return clearInterval(interval);
+
+          const particleCount = 50 * (timeLeft / duration);
+          confetti(
+            Object.assign({}, defaults, {
+              particleCount,
+              origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+            })
+          );
+          confetti(
+            Object.assign({}, defaults, {
+              particleCount,
+              origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+            })
+          );
+        }, 250);
+      }
+      initGallery();
+    </script>
+  </body>
+</html>
